@@ -6,11 +6,14 @@
 }
 .containers{
 background: #f7f8ff;
-    height: 130vh;
+    min-height: 100vh;
+    height: auto;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 24px 12px;
 }
 
 
@@ -29,7 +32,7 @@ background: #f7f8ff;
 
 /* Register Card */
 .register-card {
-    height: 100%;
+    height: auto;
     width: 460px;
     background: #ffffffcc;
     backdrop-filter: blur(20px);
@@ -38,6 +41,28 @@ background: #f7f8ff;
     box-shadow: 0 10px 40px rgba(0,0,0,0.12);
     position: relative;
     z-index: 10;
+}
+
+.signup-feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.signup-feedback.error {
+    color: #9f1d26;
+    background: #fff0f1;
+    border: 1px solid #f4c7cb;
+}
+
+.signup-feedback.success {
+    color: #17623b;
+    background: #edf9f1;
+    border: 1px solid #c2e6ce;
 }
 
 .login-icon {

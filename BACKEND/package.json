@@ -4,7 +4,7 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon -r dotenv/config src/index.js",
+    "dev": "nodemon --watch src --watch .env --ext js,mjs,cjs,json,env src/index.js",
     "start": "node src/index.js"
   },
   "keywords": [],

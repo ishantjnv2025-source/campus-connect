@@ -55,6 +55,7 @@ const getAnswerByPost=asyncHandler(async (req,res)=>{
 const toggleUpvote= asyncHandler(async (req,res)=>{
     const {answerId}=req.params
     const answer=await Answer.findById(answerId)
+    if (!answer) throw new ApiError(404, "Answer not found.");
     const hasUpvoted=answer.upvotes.includes(req.user._id)
     let response=""
     if(hasUpvoted){

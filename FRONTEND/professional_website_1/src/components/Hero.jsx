@@ -150,27 +150,6 @@ const Hero = () => {
 
         <div class="team-card">
             <div class="team-icon">👨‍💻</div>
-            <h3>Lakshya Srivastava</h3>
-            <p><strong>Email:</strong> 2400520100047@ietlucknow.ac.in</p>
-            <p><strong>Phone:</strong> +91 XXXXX XXXXX</p>
-        </div>
-
-        <div class="team-card">
-            <div class="team-icon">👨‍💻</div>
-            <h3>Ayush Sharma</h3>
-            <p><strong>Email:</strong> 2400520100026@ietlucknow.ac.in</p>
-            <p><strong>Phone:</strong> +91 XXXXX XXXXX</p>
-        </div>
-
-        <div class="team-card">
-            <div class="team-icon">👨‍💻</div>
-            <h3>Himanshu</h3>
-            <p><strong>Email:</strong> 2400520100040@ietlucknow.ac.in</p>
-            <p><strong>Phone:</strong> +91 XXXXX XXXXX</p>
-        </div>
-
-        <div class="team-card">
-            <div class="team-icon">👨‍💻</div>
             <h3>Ishant Kumar</h3>
             <p><strong>Email:</strong>2400520100041@ietlucknow.ac.in</p>
             <p><strong>Phone:</strong> +91 XXXXX XXXXX</p>
@@ -179,11 +158,7 @@ const Hero = () => {
     </div>
 
     
-    <div class="repo-card">
-        <h3>Project Repository</h3>
-        <p>Explore the complete source code of CampusQuery on GitHub.</p>
-        <a href="https://github.com/Lakshya759/MINI-PROJECT" class="repo-btn">View GitHub Repo →</a>
-    </div>
+
 </section>
 
     </>

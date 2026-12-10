@@ -1,7 +1,7 @@
 import "./Login.css"
 import axios from "axios"
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Login = () => {
     const [loading, setLoading] = useState(false);
@@ -15,8 +15,6 @@ const Login = () => {
 
     const handleChange=(e)=>{
         setFormData({...formData ,[e.target.name]:e.target.value} )
-        console.log(formData);
-        
     }
 
 
@@ -24,24 +22,23 @@ const Login = () => {
         e.preventDefault()
         setMessage("")
         setError("")
-        setLoading("true")
+        setLoading(true)
 
         try{
             const res=await axios.post("http://localhost:8000/api/v1/users/login",formData,{ withCredentials: true })
             if(res.data.success){
-                console.log("login successful")
                 setMessage("login successful 👍")
                 navigate("/home")
                 // window.location.href(/main)
             }
         }catch(err){
             if (err.response) {
-                setError("❌"+err.response?.data?.message+"❌" || "login unsuccessful");
-                console.log(error);
+                setError(err.response?.data?.message || "Login unsuccessful.");
             } else {
                 setError("Something went wrong!");
-                console.log(error)
             }
+        } finally {
+            setLoading(false)
         }
     }
   return (
@@ -74,14 +71,14 @@ const Login = () => {
                 </div>
 
 
-                <button className="btn">
-                    Sign in <i className="fas fa-arrow-right"></i>
+                <button className="btn" disabled={loading}>
+                    {loading ? "Signing in..." : "Sign in"} <i className="fas fa-arrow-right"></i>
                 </button>
                 <h1 className="text-center text-red-600">{error}</h1>
                 <h1 className="text-center text-green-500">{message}</h1>
 
                 <p className="signup-text">
-                    Don't have an account? <a href="#">Sign up</a>
+                    Don't have an account? <Link to="/signup">Sign up</Link>
                 </p>
             </form>
         </div>

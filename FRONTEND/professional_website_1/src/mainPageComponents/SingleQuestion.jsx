@@ -1,7 +1,7 @@
 import React from "react";
 import "./SingleQuestion.css";
 import { useParams ,Link} from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 
 const SingleQuestion = () => {
@@ -9,32 +9,27 @@ const SingleQuestion = () => {
   const [question, setQuestion] = useState({});
   const [comment, setComment] = useState("");
   const [comments, setComments] = useState([]);
-  console.log(id);
+  const [error, setError] = useState("");
 
-  const fetchAns = async () => {
+  const fetchAns = useCallback(async () => {
     try {
       const res = await axios.get(`http://localhost:8000/api/v1/answer/${id}`, {
         withCredentials: true,
       });
-      console.log("lakshya");
 
-      if (!res.data) {
-        console.log("Answers Not Found");
-      } else {
-        if (res.data?.data?.answers) {
-          const sorted = res.data.data.answers.sort(
+      if (res.data?.data?.answers) {
+          const sorted = [...res.data.data.answers].sort(
             (a, b) => b.upvotes.length - a.upvotes.length
           );
           setComments(sorted); 
-      }}
-    } catch (error) {
-      console.log(error);
+      }
+    } catch {
+      setError("Could not load answers. Please try again.");
     }
-  };
+  }, [id]);
 
   const handleChange = (e) => {
     setComment(e.target.value);
-    console.log(comment);
   };
   useEffect(() => {
     const fetchPosts = async () => {
@@ -45,24 +40,21 @@ const SingleQuestion = () => {
             withCredentials: true, // if your backend uses cookies
           }
         );
-        console.log("lakshya");
 
-        if (!res.data) {
-          console.log("Post Not Found");
-        } else {
+        if (res.data?.data) {
           setQuestion(res.data.data);
         }
-      } catch (error) {
-        console.log(error);
+      } catch {
+        setError("Could not load this question. Please try again.");
       }
     };
 
     fetchPosts();
-  }, []);
+  }, [id]);
 
   useEffect(() => {
     fetchAns();
-  }, []);
+  }, [fetchAns]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -75,17 +67,13 @@ const SingleQuestion = () => {
         { withCredentials: true }
       );
       if (res.data.success) {
-        console.log("login successful");
         setComment("");
+        setError("");
         fetchAns();
         // window.location.href(/main)
       }
     } catch (err) {
-      if (err.response) {
-        console.log(err.response);
-      } else {
-        console.log("something went wrong");
-      }
+      setError(err.response?.data?.message || "Could not submit your answer.");
     }
   };
 
@@ -106,16 +94,12 @@ const SingleQuestion = () => {
         `http://localhost:8000/api/v1/answer/upvote/${answerId}`,{},{ withCredentials: true }
       );
       if (res.data.success) {
-        console.log("upvote successful");
         updateUpvoteLocally(answerId, res.data.data.upvotes);
+        setError("");
         // window.location.href(/main)
       }
     } catch (err) {
-      if (err.response) {
-        console.log(err.response);
-      } else {
-        console.log("something went wrong");
-      }
+      setError(err.response?.data?.message || "Could not update the vote.");
     }
   }
   
@@ -148,6 +132,7 @@ const SingleQuestion = () => {
         </div>
       </div>
       <h3 className="answers-title">{comments?.length} Answers</h3>
+      {error && <p role="alert">{error}</p>}
       {comments?.map((ans) => (
         <div className="answer" key={ans?._id}>
           <div className="answer-card">
@@ -155,7 +140,7 @@ const SingleQuestion = () => {
 
             <div className="answer-body">
               <div className="answer-user">
-                <div className="avatar green">{ans?.author?.name[0] || "U"}</div>
+                <div className="avatar green">{ans?.author?.name?.[0] || "U"}</div>
                 <p className="username">{ans?.author?.name || "Anonymous"}</p>
               </div>
 

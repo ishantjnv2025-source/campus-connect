@@ -4,8 +4,6 @@ import { ApiResponse } from "../utils/ApiResponse.js";
 import {Post} from "../models/post.model.js"
 
 const createPost =asyncHandler(async(req,res)=>{
-    console.log(req.body);
-    
     const {title,body,tags}=req.body
     
     
@@ -42,7 +40,6 @@ const viewAllPost = asyncHandler(async(req,res)=>{
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
       .limit(Number(limit));
-    console.log(posts)
     if(!posts){
         throw new ApiError(404,"No post found with given tags")
     }
@@ -135,7 +132,6 @@ const viewTags = asyncHandler(async(req,res)=>{
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
       .limit(Number(limit));
-    console.log(posts)
     if(!posts){
         throw new ApiError(404,"No post found with given tags")
     }

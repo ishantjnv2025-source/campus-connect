@@ -40,16 +40,13 @@ const Home = () => {
         const res = await axios.get("http://localhost:8000/api/v1/posts/view", {
           withCredentials: true // if your backend uses cookies
         });
-        console.log("lakshya")
-
-        if (!res.data) {
+        if (!res.data?.data?.length) {
           setMessage("No posts found");
         } else {
           setPosts(res.data.data);
         }
 
-      } catch (error) {
-        console.log(error);
+      } catch {
         setMessage("Can't fetch the posts");
       }
     };
@@ -74,6 +71,7 @@ const Home = () => {
 
       <div className="content">
         <h2 className="section-title">Recent Questions</h2>
+        {message && <p role="status">{message}</p>}
         
 
         {posts.map((post)=>

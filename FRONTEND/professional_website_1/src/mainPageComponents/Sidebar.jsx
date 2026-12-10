@@ -10,6 +10,7 @@ const tags =["c","cpp","java","python","javascript","typescript","html","css","r
 export default function QuestionPage() {
   const [activeTag, setActiveTag] = useState("");
   const [questions, setQuestions] = useState([]);
+  const [error, setError] = useState("");
 
   // Fetch data whenever activeTag changes
   const fetchQuestions = async (tag) => {
@@ -20,8 +21,8 @@ export default function QuestionPage() {
       );
 
       setQuestions(res.data.data);
-    } catch (err) {
-      console.log("Error fetching questions", err);
+    } catch {
+      setError("Could not load questions. Please try again.");
     }
   };
 
@@ -90,6 +91,7 @@ export default function QuestionPage() {
 
       {/* COUNT */}
       <p className="qp-count">{questions.length} questions found</p>
+      {error && <p role="alert">{error}</p>}
 
       {/* QUESTION LIST */}
       <div className="qp-list">

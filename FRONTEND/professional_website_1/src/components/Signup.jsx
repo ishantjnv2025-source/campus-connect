@@ -24,7 +24,6 @@ const Signup = () => {
 
   //used to handle the change in the input -----------------------------------------------------------------------------------------
   const handleChange = (e) => {
-    console.log(e.target.name);
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
   //-------------------------------------------------------------------------------------------------------------------------------
@@ -41,9 +40,6 @@ const Signup = () => {
         formData
       );
       if (res.data.success) {
-        console.log(res.data.message);
-        console.log(formData);
-        
         setFormData({
         name: "",
         email: "",
@@ -58,12 +54,14 @@ const Signup = () => {
       
     } catch (err) {
       if (err.response) {
-        setError(err.response.data.message);
+        const apiMessage = err.response.data.message || "Registration failed.";
+        setError(apiMessage);
       } else {
-        setError("Something went wrong!");
+        setError("Could not reach the server. Confirm the backend is running on port 8000.");
       }
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
   //----------------------------------------------------------------------------------------------------------------------------
   const toggleTag = (tag) => {
@@ -129,6 +127,8 @@ const Signup = () => {
               id="password"
               placeholder="••••••••"
               name="password"
+              minLength={8}
+              autoComplete="new-password"
               required
               value={formData.password}
               onChange={handleChange}
@@ -145,7 +145,7 @@ const Signup = () => {
               value={formData.branch}
               onChange={handleChange}
             >
-              <option>Select your branch</option>
+              <option value="" disabled>Select your branch</option>
               <option>CSE(R)</option>
               <option>CSE(AI)</option>
               <option>CSE(SF)</option>
@@ -204,8 +204,8 @@ const Signup = () => {
           </p>
         </form>
 
-        <h1 className="text-center">{message}</h1>
-        <h1 className="text-center">{error}</h1>
+        {message && <p className="signup-feedback success" role="status">{message}</p>}
+        {error && <p className="signup-feedback error" role="alert">{error}</p>}
       </div>
     </div>
   );

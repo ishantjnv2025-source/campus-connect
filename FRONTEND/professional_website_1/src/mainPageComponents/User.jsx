@@ -6,21 +6,18 @@ import axios from "axios";
 const User = () => {
   const navigate=useNavigate()
   const [users, setUsers] = useState({});
+  const [error, setError] = useState("");
   const fetchUser = async () => {
     try {
       const res = await axios.get(`http://localhost:8000/api/v1/users/user`, {
         withCredentials: true,
       });
-      console.log("lakshya");
 
-      if (!res.data) {
-        console.log("User Not Found");
-      } else {
+      if (res.data?.data) {
         setUsers(res.data.data);
-        console.log(users.skills);
       }
-    } catch (error) {
-      console.log(error);
+    } catch {
+      setError("Could not load your profile. Please sign in again.");
     }
   };
   useEffect(() => {
@@ -41,21 +38,18 @@ const User = () => {
       const res = await axios.post(`http://localhost:8000/api/v1/users/logout`,{}, {
         withCredentials: true,
       });
-      console.log("lakshya");
 
-      if (!res.data.success) {
-        console.log("User Not Found");
-      }
-      else{
+      if (res.data.success) {
         navigate("/")
       }
-    } catch (error) {
-      console.log(error);
+    } catch (err) {
+      setError(err.response?.data?.message || "Could not log out. Please try again.");
     }
   };
   return (
     <div className="uq-main-wrapper">
       <div className="uq-container">
+        {error && <p role="alert">{error}</p>}
         <div className="uq-profile-card">
           <div className="uq-avatar">
             <span>{(users?.name || "").substring(0, 2).toUpperCase()}</span>

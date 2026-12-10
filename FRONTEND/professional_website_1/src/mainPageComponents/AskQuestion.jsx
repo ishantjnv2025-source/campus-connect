@@ -7,7 +7,7 @@ const AskQuestion = () => {
   const navigate=useNavigate()
     const [message,setMessage]=useState("")
     const [error,setError]=useState("")
-    const [loading,setLoading]=useState("")
+    const [loading,setLoading]=useState(false)
 
     const [formData,setFormData] =useState({
             title:"",
@@ -17,7 +17,6 @@ const AskQuestion = () => {
 
         const handleChange=(e)=>{
             setFormData({...formData ,[e.target.name]:e.target.value} )
-            console.log(formData);
             
         }
 
@@ -28,6 +27,7 @@ const AskQuestion = () => {
   const toggleTag = (tag) => {
     setFormData((prev) => {
       const exists = prev.tags.includes(tag);
+      if (!exists && prev.tags.length >= 5) return prev;
       return {
         ...prev,
         tags: exists
@@ -46,7 +46,6 @@ const AskQuestion = () => {
         try{
             const res=await axios.post("http://localhost:8000/api/v1/posts/create",formData,{ withCredentials: true })
             if(res.data.success){
-                console.log("Question Submitted successfully")
                 setMessage("Question Submitted successfully 👍")
                 setFormData({
                     title:"",
@@ -60,12 +59,12 @@ const AskQuestion = () => {
             }
         }catch(err){
             if (err.response) {
-                setError("❌"+err.response?.data?.message+"❌" || "Subbimission Failed");
-                console.log(error);
+                setError(err.response?.data?.message || "Question submission failed.");
             } else {
                 setError("Something went wrong!");
-                console.log(error)
             }
+        } finally {
+            setLoading(false)
         }
     }
 
@@ -87,6 +86,7 @@ const AskQuestion = () => {
             placeholder="e.g., How do I implement authentication in React?"
             className="input"
             name="title"
+            required
             value={formData.title}  
             onChange={handleChange}
           />
@@ -101,6 +101,7 @@ const AskQuestion = () => {
             className="textarea"
             placeholder="Include all the information someone would need to answer your question..."
             name="body"
+            required
             value={formData.body}  
             onChange={handleChange}
           ></textarea>
@@ -128,9 +129,10 @@ const AskQuestion = () => {
             Add up to 5 tags to describe what your question is about
           </p>
 
-          <button className="submit-btn">Submit Question</button>
+          <button className="submit-btn" disabled={loading}>{loading ? "Submitting..." : "Submit Question"}</button>
         </form>
-        <h1>{message}</h1>
+        {message && <p role="status">{message}</p>}
+        {error && <p role="alert">{error}</p>}
       </div>
     </div>
   );
